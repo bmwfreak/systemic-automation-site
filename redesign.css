@@ -116,3 +116,7 @@ body :focus-visible{outline:3px solid var(--sa-ink)!important;outline-offset:5px
 footer p a{text-decoration:underline;text-underline-offset:4px}
 
 .hero-orientation{font-size:15px;line-height:1.5;margin:20px 0 0;color:var(--sa-muted);max-width:64ch}.hero-orientation a{text-decoration:underline}
+
+.service-grid,.built-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}.built-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.service-card,.built-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;border-top:2px solid var(--sa-ink);padding-top:20px;min-width:0;color:var(--sa-ink);text-decoration:none}.service-card h3,.built-card h3{margin:0}.service-card p,.built-card p{margin:0;font-size:16px;color:var(--sa-muted)}.service-card span,.built-card>a,.built-card>button{margin-top:auto;padding:8px 0;font-family:var(--sa-font);font-size:15px;font-weight:600;color:var(--sa-blue);text-decoration:underline;text-underline-offset:4px}.built-card>button.make-proof-open{width:auto;border:0;background:none;cursor:pointer}.built-quote blockquote{margin:0;font-size:18px;line-height:1.5;color:var(--sa-ink)}.built-quote>a{margin-top:auto}.service-note{margin:32px 0 0}
+@media(max-width:1000px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.built-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.service-grid{grid-template-columns:1fr}}

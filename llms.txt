@@ -1,12 +1,15 @@
 # Systemic Automation
 
-> Einzelunternehmen von Emre Küllüoğlu in Hamburg. Prozessautomatisierung für KMU, Mittelstand und Industrie: Belege prüfen, Programme verbinden, Messdaten auswerten, dazu Sichtbarkeit bei Google und in KI-Suche. Festpreise, ein Mensch prüft jedes Ergebnis.
+> Einzelunternehmen von Emre Küllüoğlu in Hamburg. Programme verbinden, Büroarbeit automatisieren, KI-Abläufe und Agenten, Sichtbarkeit und Websites. Für KMU, Mittelstand und Industrie, Hamburg und bundesweit remote.
 
 Preise: Prozesscheck 99 € Festpreis, Prozess-Audit ab 1.500 €, Pilot-Workflow ab 350 €, Komplett-Workflow ab 1.900 €, individuelle Umsetzung 95 € pro Stunde. Erstgespräch 15 Minuten kostenlos. Kontakt: info@systemic-automation.de, 0173 6762711.
+
+Rechnungsanwendung: Texterkennung über Mistral (EU-Endpunkt), Prüfung und Export auf dem Rechner des Kunden. Für DATEV: CSV- oder Excel-Dateien nach vorheriger Formatprüfung.
 
 ## Seiten
 
 - [Startseite](https://systemic-automation.de/): Leistungen, Preise und Ablauf der Prozessautomatisierung.
+- [Rechnungen auslesen](https://systemic-automation.de/rechnungen): Belege als PDF, Scan oder Foto auslesen, mit Fundstelle und Export.
 - [Messdaten auswerten](https://systemic-automation.de/industrie): Schwingungsanalyse, Prüfberichte und Prüfprotokolle für Industrie.
 - [KI im Büro](https://systemic-automation.de/ki-im-buero): Ratgeber für kleine Betriebe, welche Aufgaben sich automatisieren lassen und was es kostet.
 - [Bei Google und ChatGPT gefunden werden](https://systemic-automation.de/sichtbarkeit): Google-Profil, Website-SEO und KI-Suche für kleine Betriebe.

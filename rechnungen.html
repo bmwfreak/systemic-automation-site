@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Rechnungen als PDF, Scan oder Foto auslesen: Felder mit Fundstelle im Original, Rechenprüfung und Export als Tabelle. Für Büros in Hamburg und bundesweit." name="description"/>
+<meta content="#0f172a" name="theme-color"/>
+<title>Rechnungen automatisch auslesen | Systemic Automation</title>
+<link href="https://systemic-automation.de/rechnungen" rel="canonical"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="favicon.ico" rel="alternate icon"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<!-- Self-hosted Inter (DSGVO-konform, kein Google-Server zur Laufzeit) -->
+<link as="font" crossorigin="" href="fonts/inter-latin-var.woff2" rel="preload" type="font/woff2"/>
+<!-- Open Graph -->
+<meta content="Rechnungen automatisch auslesen | Systemic Automation" property="og:title"/>
+<meta content="Rechnungen als PDF, Scan oder Foto auslesen: Felder mit Fundstelle im Original, Rechenprüfung und Export als Tabelle. Für Büros in Hamburg und bundesweit." property="og:description"/>
+<meta content="https://systemic-automation.de/og-image-v2.jpg" property="og:image"/>
+<meta content="Systemic Automation: Prozessautomatisierung für KMU und Industrie" property="og:image:alt"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="https://systemic-automation.de/rechnungen" property="og:url"/>
+<meta content="website" property="og:type"/>
+<meta content="de_DE" property="og:locale"/>
+<meta content="Systemic Automation" property="og:site_name"/>
+<!-- Twitter -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Rechnungen automatisch auslesen | Systemic Automation" name="twitter:title"/>
+<meta content="Rechnungen als PDF, Scan oder Foto auslesen: Felder mit Fundstelle im Original, Rechenprüfung und Export als Tabelle. Für Büros in Hamburg und bundesweit." name="twitter:description"/>
+<meta content="https://systemic-automation.de/og-image-v2.jpg" name="twitter:image"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Funktioniert das auch mit gescannten Rechnungen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, Scans und Bild-PDFs gehen zur Texterkennung an Mistral. Wie gut die Erkennung bei euren Belegen ist, testen wir vor dem Einsatz mit euren Dokumenttypen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert mit meinen Daten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Während der Umsetzung arbeite ich möglichst mit anonymisierten Beispiel-Dokumenten. Im Betrieb liegen eure Dokumente auf eurem Rechner; zur Texterkennung werden sie an Mistral über den EU-Endpunkt übertragen. Auftragsverarbeitung, Speicherdauer und Ausschluss vom Modelltraining klären wir vor dem ersten Einsatz mit echten Daten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Brauche ich für den Workflow eine Cloud-Lösung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ihr braucht keine Cloud-Plattform und kein eigenes Konto. Die Anwendung läuft auf eurem Rechner, sendet Belege zur Texterkennung aber an Mistral über den EU-Endpunkt; Prüfung und Export bleiben lokal. E-Rechnungen im XML-Format liest sie ohne externen Dienst."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was kostet der laufende Betrieb nach dem Pilot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keine Lizenz, kein Abo. Für die Texterkennung berechnet Mistral eine Gebühr je Seite. Die rechne ich für eure Belegmenge vorab aus und weise sie im Angebot getrennt aus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was, wenn das System einen Fehler macht?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jeder Workflow markiert unsichere Stellen für die manuelle Prüfung. Es wird nichts ungefragt versendet oder gebucht. Ihr behaltet die letzte Kontrolle. Der Workflow nimmt nur die Tipparbeit ab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Brauche ich IT-Kenntnisse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Ihr bekommt eine Verknüpfung auf den Desktop oder einen Ordner, in den ihr Dateien legt. Mehr nicht. Die Anleitung passt auf eine Seite."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  /* Inter — self-hosted Variable Font (Weight 400–800), latin + latin-ext */
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("fonts/inter-latin-var.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("fonts/inter-latin-ext-var.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+  :root {
+    /* Slate / Tech-Blue Palette */
+    --ink:        #0b1220;  /* slate-900 — headings */
+    --ink-soft:   #475569;  /* slate-600 — body */
+    --ink-muted:  #56617c;  /* slate-500 — captions */
+    --line:       #e2e8f0;  /* slate-200 — borders */
+    --line-soft:  #f1f5f9;  /* slate-100 */
+    --bg:         #ffffff;  /* base */
+    --bg-alt:     #f8fafc;  /* slate-50 — alternating sections */
+    --bg-alt2:    #f1f5f9;  /* slate-100 — deeper bands */
+    --card:       #ffffff;
+    --hero-bg:    #0f172a;  /* slate-900 hero */
+    --hero-bg-2:  #1e293b;  /* slate-800 */
+    --accent:     #2563eb;  /* blue-600 */
+    --accent-strong: #1d4ed8; /* blue-700 */
+    --accent-soft: #eff6ff; /* blue-50 */
+    --accent-line: #bfdbfe; /* blue-200 */
+    --danger:     #b91c1c;  /* red-700 */
+    --danger-soft:#fef2f2;  /* red-50 */
+    --danger-line:#fecaca;  /* red-200 */
+    --ok:         #15803d;  /* green-700 */
+    --ok-soft:    #f0fdf4;  /* green-50 */
+    --ok-line:    #bbf7d0;  /* green-200 */
+    --radius:     12px;
+    --radius-lg:  16px;
+    --shadow-sm:  0 1px 2px rgba(15,23,42,0.04), 0 1px 3px rgba(15,23,42,0.06);
+    --shadow-md:  0 4px 6px -1px rgba(15,23,42,0.06), 0 10px 24px -8px rgba(15,23,42,0.12);
+    --shadow-lg:  0 20px 48px -12px rgba(15,23,42,0.22);
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--ink-soft);
+    line-height: 1.65;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.011em;
+  }
+  h1, h2, h3, h4 { color: var(--ink); letter-spacing: -0.025em; line-height: 1.15; }
+  a { color: var(--accent-strong); }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .container-narrow { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+
+  /* Skip-Link */
+  .skip-link {
+    position: fixed; top: 12px; left: 12px;
+    background: var(--ink); color: #fff;
+    padding: 10px 16px; border-radius: 8px;
+    text-decoration: none; font-weight: 600; z-index: 200;
+    transform: translateY(calc(-100% - 24px));
+    transition: transform 0.15s ease;
+  }
+  .skip-link:focus { transform: translateY(0); }
+
+  /* ---------- Top Nav ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    min-height: 64px; display: flex; align-items: center;
+    justify-content: space-between; gap: 20px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 17px; color: var(--ink);
+    text-decoration: none; letter-spacing: -0.02em;
+  }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    display: grid; place-items: center; color: #fff;
+    font-weight: 800; font-size: 12px; letter-spacing: -0.02em; flex: none;
+    box-shadow: 0 2px 8px rgba(37,99,235,0.35);
+  }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a {
+    color: var(--ink-soft); text-decoration: none; font-size: 15px;
+    font-weight: 500; transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--accent); color: #fff !important;
+    padding: 9px 18px; border-radius: 9px; font-weight: 600 !important;
+    font-size: 15px; transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .nav-cta:hover { background: var(--accent-strong); transform: translateY(-1px); }
+  .nav-menu-links { display: flex; align-items: center; gap: 28px; }
+  @media (max-width: 760px) {
+    .nav-menu-links .nav-links { display: none; }
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 26px; border-radius: 10px; text-decoration: none;
+    font-weight: 600; font-size: 16px; border: 1px solid transparent;
+    cursor: pointer; transition: transform 0.18s cubic-bezier(.2,.7,.3,1), background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    will-change: transform;
+  }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px -2px rgba(37,99,235,0.4); }
+  .btn-primary:hover { background: var(--accent-strong); transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(37,99,235,0.3); }
+  .btn-secondary { background: var(--card); color: var(--ink); border-color: var(--line); }
+  .btn-secondary:hover { border-color: var(--ink-muted); transform: translateY(-2px); }
+  .btn-ghost-light { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.18); }
+  .btn-ghost-light:hover { background: rgba(255,255,255,0.14); transform: translateY(-2px); }
+  .btn-lg { padding: 17px 32px; font-size: 17px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(1200px 500px at 80% -10%, rgba(37,99,235,0.18), transparent 60%),
+      radial-gradient(900px 400px at 0% 110%, rgba(37,99,235,0.10), transparent 55%),
+      var(--hero-bg);
+    color: #e2e8f0;
+    padding: 88px 0 96px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(900px 500px at 70% 10%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(900px 500px at 70% 10%, #000 30%, transparent 75%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative; display: grid; gap: 56px; align-items: center;
+    grid-template-columns: 1fr;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+    color: #93c5fd; background: rgba(37,99,235,0.12);
+    border: 1px solid rgba(59,130,246,0.25);
+    padding: 6px 13px; border-radius: 999px; margin-bottom: 24px;
+  }
+  .hero-eyebrow .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #3b82f6;
+    box-shadow: 0 0 0 0 rgba(59,130,246,0.6); animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.55); }
+    70% { box-shadow: 0 0 0 8px rgba(59,130,246,0); }
+    100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
+  }
+  .hero h1 {
+    color: #fff; font-size: clamp(34px, 5vw, 52px);
+    margin: 0 0 22px; font-weight: 800; letter-spacing: -0.03em;
+  }
+  .hero h1 .accent { color: #60a5fa; }
+  .hero-lead {
+    font-size: clamp(17px, 2.2vw, 20px); color: #cbd5e1;
+    margin: 0 0 30px; max-width: 540px;
+  }
+  .hero-bullets { list-style: none; padding: 0; margin: 0 0 34px; display: grid; gap: 13px; }
+  .hero-bullets li {
+    display: flex; align-items: flex-start; gap: 12px;
+    color: #e2e8f0; font-size: 16px;
+  }
+  .hero-bullets .check {
+    flex: none; width: 22px; height: 22px; border-radius: 6px; margin-top: 1px;
+    background: rgba(37,99,235,0.18); border: 1px solid rgba(96,165,250,0.4);
+    display: grid; place-items: center; color: #60a5fa; font-size: 13px; font-weight: 700;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+  .hero-trust {
+    display: flex; flex-wrap: wrap; gap: 18px;
+    font-size: 13.5px; color: #94a3b8;
+  }
+  .hero-trust span { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-trust svg { color: #60a5fa; }
+
+  /* ---------- Demo-Video (Hero) ---------- */
+  .demo { margin: 0; scroll-margin-top: 90px; }
+  .demo video {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0f172a;
+    border-radius: 16px; border: 1px solid rgba(148,163,184,0.25);
+    box-shadow: 0 30px 60px -20px rgba(2,6,23,0.6); cursor: pointer;
+  }
+  .demo-frame { position: relative; }
+  .demo-play { position: absolute; inset: 0 0 48px 0; background: transparent; border: 0; cursor: pointer; }
+  .demo figcaption { margin-top: 8px; font-size: 11px; line-height: 1.4; color: #94a3b8; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 128px 0; scroll-margin-top: 80px; }
+  .section-alt   { background: var(--bg-alt);  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .section-slate { background: var(--bg-alt2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .section-white { background: #ffffff; }
+  .section-head { max-width: 700px; margin: 0 auto 68px; text-align: center; }
+  .section-head .kicker {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+  }
+  .section-head h2 { font-size: clamp(28px, 4vw, 38px); margin: 0 0 16px; }
+  .section-head p { font-size: 18px; color: var(--ink-soft); margin: 0; }
+
+  /* ---------- Workflow ---------- */
+  .workflow-feature {
+    display: grid; gap: 0; grid-template-columns: 1fr;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md);
+  }
+  @media (min-width: 820px) { .workflow-feature { grid-template-columns: 1.2fr 1fr; } }
+  .wf-text { padding: 40px; }
+  .wf-text h3 { font-size: 24px; margin: 0 0 14px; }
+  .wf-text p { margin: 0 0 16px; }
+  .wf-save {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: var(--ok-soft); border: 1px solid var(--ok-line); color: var(--ok);
+    padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 15px; margin-bottom: 24px;
+  }
+  .wf-side {
+    background: var(--bg-alt2); border-left: 1px solid var(--line);
+    padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  }
+  .wf-step { display: flex; align-items: center; gap: 14px; }
+  .wf-step .num {
+    flex: none; width: 34px; height: 34px; border-radius: 9px; background: var(--ink);
+    color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px;
+  }
+  .wf-step .lbl b { display: block; color: var(--ink); font-size: 15px; }
+  .wf-step .lbl span { font-size: 13.5px; color: var(--ink-muted); }
+  .wf-arrow { color: var(--line); margin-left: 16px; height: 14px; }
+
+  .also { margin-top: 40px; }
+  .also-head { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 18px; text-align: center; }
+  .also-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .also-grid { grid-template-columns: repeat(3, 1fr); } }
+  .also-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .also-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent-line); }
+  .also-card b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 6px; }
+  .also-card span { font-size: 14.5px; color: var(--ink-soft); }
+
+  /* ---------- Vorher / Nachher ---------- */
+  .compare { display: grid; gap: 22px; grid-template-columns: 1fr; align-items: stretch; }
+  @media (min-width: 760px) { .compare { grid-template-columns: 1fr auto 1fr; align-items: center; } }
+  .compare-card {
+    border-radius: 16px; padding: 40px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.04);
+    border: 1px solid var(--line); background: #ffffff; height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .compare-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -12px rgba(15,23,42,0.15); }
+  .compare-card .tag {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 20px;
+  }
+  .compare-before { border-top: 3px solid #ef4444; }
+  .compare-before .tag { color: var(--danger); background: var(--danger-soft); border: 1px solid var(--danger-line); }
+  .compare-after { border-top: 3px solid #10b981; }
+  .compare-after .tag { color: var(--ok); background: var(--ok-soft); border: 1px solid var(--ok-line); }
+  .compare-card ul { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 11px; }
+  .compare-card li { display: flex; align-items: center; gap: 11px; font-size: 15.5px; color: var(--ink-soft); }
+  .compare-card li .ic { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+  .compare-before li .ic { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-line); }
+  .compare-after li .ic { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-line); }
+  .compare-stat { display: flex; align-items: baseline; gap: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .compare-stat b { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; }
+  .compare-before .compare-stat b { color: var(--danger); }
+  .compare-after .compare-stat b { color: var(--ok); }
+  .compare-stat span { font-size: 14px; color: var(--ink-muted); }
+  .compare-mid {
+    display: grid; place-items: center; color: var(--ink-muted);
+  }
+  .compare-mid .arrow {
+    width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: grid; place-items: center; box-shadow: var(--shadow-md); font-size: 20px;
+  }
+  @media (max-width: 759px) { .compare-mid .arrow { transform: rotate(90deg); } }
+  .vn-figure { margin: 0 0 2.5rem; padding: 0; }
+  @media (max-width: 640px) { .vn-figure { display: none; } } /* SVG-Labels wären auf Mobile ~3px, Vergleichskarten decken den Inhalt ab */
+  .vn-figure img, .vn-figure svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+  .compare-savings {
+    margin-top: 30px; text-align: center; font-size: 18px; color: var(--ink);
+    background: var(--accent-soft); border: 1px solid var(--accent-line);
+    border-radius: var(--radius); padding: 18px;
+  }
+  .compare-savings b { color: var(--accent-strong); font-size: 22px; }
+
+  /* ---------- Pricing ---------- */
+  .audit-card {
+    display: grid; gap: 28px; align-items: center; grid-template-columns: 1fr;
+    background: var(--card); border: 1.5px solid var(--accent); border-radius: 16px;
+    padding: 36px 32px; margin: 0 0 28px; position: relative;
+    box-shadow: 0 20px 48px -12px rgba(37,99,235,0.18);
+  }
+  @media (min-width: 860px) { .audit-card { grid-template-columns: 1.4fr auto; } }
+  .audit-card .price-badge { left: 32px; transform: none; }
+  .audit-card h3 { font-size: 22px; margin: 10px 0 8px; }
+  .audit-card p { margin: 0 0 14px; color: var(--ink-soft); font-size: 15.5px; }
+  .audit-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .audit-card li { display: flex; gap: 10px; font-size: 14.5px; color: var(--ink-soft); }
+  .audit-side { display: grid; gap: 14px; justify-items: start; }
+  @media (min-width: 860px) { .audit-side { justify-items: end; text-align: right; } }
+  .pricing {
+    display: grid; gap: 28px; grid-template-columns: 1fr;
+    align-items: start;  /* start statt stretch — erlaubt scale ohne Clipping */
+  }
+  @media (min-width: 860px) {
+    .pricing {
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      align-items: start;
+    }
+  }
+  .price-card {
+    position: relative; display: flex; flex-direction: column;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 40px 32px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .price-card.featured {
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 20px 48px -12px rgba(37,99,235,0.25), 0 0 0 1px rgba(37,99,235,0.12);
+    padding-top: 52px;  /* Platz für Badge */
+  }
+  @media (min-width: 860px) {
+    .price-card.featured { transform: scale(1.03); }
+    .price-card.featured:hover { transform: scale(1.03) translateY(-4px); }
+  }
+  .price-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: #2563eb; color: #ffffff; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.04em; padding: 0.25rem 0.75rem; border-radius: 9999px;
+    box-shadow: 0 4px 12px -2px rgba(37,99,235,0.45); white-space: nowrap;
+  }
+  .price-card h3 { font-size: 19px; margin: 0 0 6px; }
+  .price-sub { font-size: 14px; color: var(--ink-muted); margin: 0 0 20px; min-height: 20px; }
+  .price-amount { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+  .price-amount .num { font-size: 42px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; }
+  .price-amount .unit { font-size: 16px; color: var(--ink-muted); font-weight: 600; }
+  .price-note { font-size: 13.5px; color: var(--ink-muted); margin: 0 0 24px; }
+  .price-card ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 12px; flex: 1; }
+  .price-card li { display: flex; align-items: flex-start; gap: 11px; font-size: 15px; color: var(--ink-soft); }
+  .price-card li .ck {
+    flex: none; width: 20px; height: 20px; border-radius: 50%; margin-top: 1px;
+    background: var(--accent-soft); color: var(--accent-strong); border: 1px solid var(--accent-line);
+    display: grid; place-items: center; font-size: 11px; font-weight: 800;
+  }
+  .price-card .btn { width: 100%; }
+
+  /* ---------- Trust ---------- */
+  .trust-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 680px) { .trust-grid { grid-template-columns: 1fr 1fr; } }
+  .trust-item { display: flex; gap: 16px; }
+  .trust-ico {
+    flex: none; width: 46px; height: 46px; border-radius: 11px;
+    background: var(--accent-soft); color: var(--accent-strong);
+    display: grid; place-items: center; border: 1px solid var(--accent-line);
+  }
+  .trust-item h4 { font-size: 17px; margin: 2px 0 6px; }
+  .trust-item p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+
+  /* ---------- Referenz (dezenter Quote-Block) ---------- */
+  .section-compact { padding: 64px 0; }
+  .quote-card {
+    max-width: 620px; margin: 0 auto; text-align: center;
+  }
+  .quote-card blockquote {
+    margin: 0 0 20px; font-size: 18px; line-height: 1.6;
+    color: var(--ink-soft); font-weight: 500; font-style: italic;
+  }
+  .quote-card figcaption {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+  }
+  .quote-avatar {
+    flex: none; width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px;
+  }
+  .quote-id { text-align: left; }
+  .quote-id b { display: block; color: var(--ink); font-size: 14px; }
+  .quote-id span { font-size: 13px; color: var(--ink-muted); }
+
+  /* ---------- Über mich ---------- */
+  .about-card {
+    display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 48px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.04);
+  }
+  @media (min-width: 820px) { .about-card { grid-template-columns: 280px 1fr; } }
+  .about-id { display: grid; justify-items: center; gap: 4px; text-align: center; }
+  .about-avatar {
+    width: 104px; height: 104px; border-radius: 28px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color: #fff; display: grid; place-items: center;
+    font-weight: 800; font-size: 36px; letter-spacing: -0.02em;
+    box-shadow: 0 10px 24px -8px rgba(37,99,235,0.5);
+    margin-bottom: 12px;
+  }
+  .about-id b { color: var(--ink); font-size: 18px; }
+  .about-role { font-size: 14px; color: var(--ink-muted); }
+  .about-text .kicker {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+  .about-text h2 { font-size: clamp(24px, 3vw, 30px); margin: 0 0 14px; }
+  .about-text p { margin: 0 0 26px; }
+  .about-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* ---------- FAQ ---------- */
+  .faq-list { max-width: 800px; margin: 0 auto; }
+  .faq-item {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--card); margin-bottom: 12px; overflow: hidden;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .faq-item[open] { border-color: var(--accent-line); box-shadow: var(--shadow-sm); }
+  .faq-item summary {
+    cursor: pointer; list-style: none; padding: 19px 22px;
+    font-weight: 600; color: var(--ink); font-size: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .chev {
+    flex: none; width: 22px; height: 22px; transition: transform 0.2s ease; color: var(--ink-muted);
+  }
+  .faq-item[open] summary .chev { transform: rotate(180deg); color: var(--accent); }
+  .faq-item .faq-body { padding: 0 22px 20px; color: var(--ink-soft); font-size: 15.5px; }
+
+  /* ---------- Contact ---------- */
+  .contact-band {
+    background:
+      radial-gradient(800px 360px at 85% -20%, rgba(37,99,235,0.22), transparent 60%),
+      var(--hero-bg);
+    border-radius: var(--radius-lg); padding: 56px 40px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .contact-band h2 { color: #fff; font-size: clamp(26px, 3.5vw, 34px); margin: 0 0 14px; }
+  .contact-band p { color: #cbd5e1; font-size: 18px; max-width: 540px; margin: 0 auto 30px; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .contact-fine { margin-top: 24px; font-size: 14px; color: #94a3b8; }
+
+  /* ---------- Footer (dark) ---------- */
+  footer { padding: 56px 0; background: var(--hero-bg); color: #94a3b8; }
+  .footer-inner { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
+  .footer-brand { display: flex; align-items: center; gap: 11px; font-weight: 700; color: #f8fafc; font-size: 16px; }
+  .footer-contact { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; font-size: 14.5px; }
+  .footer-contact a { color: #cbd5e1; text-decoration: none; transition: color 0.15s ease; display: inline-flex; align-items: center; gap: 7px; }
+  .footer-contact a:hover { color: #fff; }
+  .footer-contact .sep { color: #334155; }
+  .footer-legal { width: 100%; margin-top: 28px; padding-top: 24px; border-top: 1px solid #1e293b;
+    display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; font-size: 13.5px; color: #64748b; }
+  .footer-legal a { color: #94a3b8; text-decoration: none; }
+  .footer-legal a:hover { color: #cbd5e1; }
+  .footer-legal nav { display: flex; gap: 20px; }
+
+  /* ---------- Page-load reveal ---------- */
+  .reveal-up { opacity: 0; transform: translateY(16px); animation: revealUp 0.7s cubic-bezier(.2,.7,.2,1) forwards; }
+  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.15s; } .d3 { animation-delay: 0.25s; }
+  .d4 { animation-delay: 0.35s; } .d5 { animation-delay: 0.45s; }
+  @keyframes revealUp { to { opacity: 1; transform: translateY(0); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal-up { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Mobile fine-tuning ---------- */
+  @media (max-width: 900px) {
+    section { padding: 88px 0; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 72px 0; }
+    .hero { padding: 64px 0 72px; }
+    .wf-text, .wf-side { padding: 28px; }
+    .wf-side { border-left: none; border-top: 1px solid var(--line); }
+    .contact-band { padding: 44px 24px; }
+    .hero-cta .btn, .contact-actions .btn, .about-cta .btn { width: 100%; }
+    .about-card { padding: 32px 24px; }
+  }
+
+  /* Ablauf-Beispiel (Reel als Erklaerung) */
+  .flow-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:center;max-width:720px;margin:0 auto}
+  .flow-video{margin:0}
+  .flow-video video{width:100%;height:auto;aspect-ratio:9/16;border-radius:20px;background:var(--hero-bg);display:block;object-fit:contain}
+  /* Vollbild: nie zuschneiden, immer ganz zeigen (Hochformat auf dem Handy) */
+  video:fullscreen,.demo video:fullscreen,.flow-video video:fullscreen{width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;background:#000}
+  video:-webkit-full-screen,.demo video:-webkit-full-screen,.flow-video video:-webkit-full-screen{width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;background:#000}
+  .flow-video figcaption{margin-top:10px;font-size:14px;color:var(--ink-muted)}
+  .flow-cta{margin-top:24px}
+  @media (max-width: 760px){.flow-grid{grid-template-columns:1fr;gap:28px;justify-items:center}.flow-video{max-width:280px}}
+
+  /* Visueller Umbau 10.10.: gross, knapp, Details aufklappbar (Text bleibt im DOM) */
+  .big-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0 8px}
+  .big-step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 26px 28px;text-align:left}
+  .big-step .bs-num{position:absolute;top:18px;right:20px;font-size:44px;font-weight:800;color:var(--accent-line);line-height:1}
+  .big-step .bs-ico{width:68px;height:68px;border-radius:18px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:18px}
+  .big-step h3{font-size:clamp(24px,2.4vw,30px);line-height:1.15;margin:0 0 6px;color:var(--ink)}
+  .big-step p{font-size:18px;color:var(--ink-soft);margin:0}
+  .tile-head{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);margin:56px 0 18px;text-align:center}
+  .tile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+  .tile .t-ico{width:52px;height:52px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+  .tile h4{font-size:22px;line-height:1.2;margin:0 0 6px;color:var(--ink)}
+  .tile p{font-size:17px;line-height:1.4;color:var(--ink-soft);margin:0}
+  .more{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+  .more summary{cursor:pointer;font-weight:600;color:var(--accent-strong);font-size:16px;list-style:none}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary::after{content:' +'}
+  .more[open] summary::after{content:' \2212'}
+  .more .more-body{margin-top:12px;font-size:16px;color:var(--ink-soft);line-height:1.6}
+  .more .more-body p{margin:0 0 12px}
+  .hero-chips{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;padding:0;margin:26px 0 8px}
+  .hero-chips li{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;line-height:1.25;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px}
+  .hero-chips li svg{flex:none;color:#7dd3fc}
+  .hero-sub{font-size:20px;line-height:1.5}
+  .price-amount .num{font-size:clamp(34px,3.3vw,44px)!important;line-height:1.05;white-space:nowrap}
+  .price-card ul li{font-size:17px}
+  @media (max-width: 860px){.big-steps{grid-template-columns:1fr}.hero-chips{grid-template-columns:1fr}.big-step .bs-num{font-size:36px}}
+
+  /* Screenshots der Anwendung mit Markierungen */
+  .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:38px}
+  .shots .shot:first-child{grid-column:1/-1}
+  .shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 14px 34px rgba(15,23,42,.10)}
+  .shot-bar{display:flex;gap:6px;padding:11px 14px;background:#0b1220}
+  .shot-bar i{width:10px;height:10px;border-radius:50%;background:#334155;display:block}
+  .shot-frame{position:relative;background:#0e1117;line-height:0}
+  .shot-frame img{width:100%;height:auto;display:block}
+  .pin{position:absolute;display:flex;align-items:center;gap:8px;transform:translate(-14px,-50%);line-height:1}
+  .pin b{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:15px;box-shadow:0 0 0 4px rgba(37,99,235,.35),0 4px 12px rgba(0,0,0,.4)}
+  .pin span{display:none}
+  .legend{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+  .legend li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink)}
+  .legend b{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+  .shot-frame a{display:block;line-height:0}
+  .shot figcaption{padding:18px 20px 22px}
+  .shot h3{font-size:clamp(20px,1.9vw,24px);line-height:1.2;margin:0 0 4px;color:var(--ink)}
+  .shot p{font-size:16px;margin:0;color:var(--ink-soft)}
+  @media (max-width: 960px){.shots{grid-template-columns:1fr;max-width:640px;margin-left:auto;margin-right:auto}}
+
+  /* Lightbox */
+  dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;overflow:visible}
+  dialog.lb::backdrop{background:rgba(2,6,23,.86)}
+  dialog.lb img{display:block;max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);background:#0e1117}
+  dialog.lb .lb-close{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#0f172a;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5);display:grid;place-items:center}
+  dialog.lb .lb-close:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .shot-frame a{cursor:zoom-in}
+
+  .pricing.price3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pricing.price2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+  .more-center{margin-top:26px;text-align:center}
+  .more-center summary{font-size:18px}
+  @media (max-width: 900px){.pricing.price3,.pricing.price2{grid-template-columns:1fr}}
+</style>
+<script defer="" src="/lightbox-v1.js"></script>
+<link href="/look.css?v=15" rel="stylesheet"/>
+<link rel="preload" href="fonts/jost-redesign.ttf" as="font" type="font/ttf" crossorigin />
+<link rel="stylesheet" href="redesign.css?v=20261205" />
+</head>
+<body class="sa-home">
+<dialog aria-label="Vergrößerte Ansicht" class="lb" id="lightbox"><button aria-label="Schließen" class="lb-close" type="button">✕</button></dialog>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="topbar">
+<div class="container nav">
+<a class="brand" href="/">
+<span class="brand-mark">SA</span>
+      Systemic Automation
+    </a>
+<nav aria-label="Hauptnavigation" class="nav-menu-links">
+<div class="nav-links">
+<a href="/#leistungen">Leistungen</a>
+<a href="/#praxisbeispiel">Schon gebaut</a>
+<a href="/industrie">Industrie</a>
+<a href="/ki-im-buero">KI im Büro</a>
+<a href="/sichtbarkeit">Sichtbarkeit</a>
+
+<a href="/#preise">Preise</a>
+<a href="/#faq">FAQ</a>
+</div>
+<a class="nav-cta" href="tel:+491736762711">
+<svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24" width="15"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        Anrufen
+      </a>
+</nav><details class="mobile-menu"><summary>Menü</summary><nav aria-label="Mobile Navigation"><a href="/#leistungen">Leistungen</a><a href="/#praxisbeispiel">Schon gebaut</a><a href="/ki-im-buero">KI im Büro</a><a href="/industrie">Industrie</a><a href="/sichtbarkeit">Sichtbarkeit</a><a href="/#preise">Preise</a><a href="/#faq">FAQ</a><a href="/#kontakt">Kontakt</a></nav></details>
+</div>
+</header>
+<main id="main">
+<section class="hero">
+<div class="container">
+<h1>Rechnungen auslesen statt abtippen</h1>
+<p class="hero-lead">PDF, Scan oder Foto hinein. Zur Texterkennung gehen die Belege an Mistral über den EU-Endpunkt. Ihr prüft die Werte am Original und exportiert eine CSV-Tabelle.</p>
+<div class="hero-cta"><a class="btn btn-primary btn-lg" href="#kontakt">Eigene Belege testen lassen</a></div>
+<p class="hero-location">Emre Küllüoğlu — Hamburg und bundesweit remote</p>
+</div>
+</section>
+<!-- WORKFLOWS -->
+<section class="section-alt" id="workflows">
+<div class="container">
+<div class="section-head"><h2>So läuft es ab</h2><p>Als fertige Anwendung, auf euren Bestand angepasst.</p></div>
+<div class="big-steps"><div class="big-step"><span class="bs-num">1</span><h3>Belege rein</h3><p>PDF, Scan oder Foto in den Ordner</p></div><div class="big-step"><span class="bs-num">2</span><h3>Doppelklick</h3><p>Felder werden automatisch erkannt</p></div><div class="big-step"><span class="bs-num">3</span><h3>Excel fertig</h3><p>Eine Zeile pro Rechnung, nachvollziehbar</p></div></div><div style="text-align:center;margin-top:28px"><a class="btn btn-primary btn-lg" href="tel:+491736762711">Klingt nach euch? Ruf an</a></div><details class="more"><summary>So arbeitet die Anwendung im Detail</summary><div class="more-body"><p>Rechnungen landen als PDF in einem Ordner oder werden ins Fenster gezogen. Das Werkzeug liest Lieferant, Rechnungsnummer, Datum, Beträge und IBAN aus und rechnet nach, ob Netto und Steuer zum Brutto passen. Wie gut es eure Scans liest, testen wir vorher mit euren eigenen Belegen. Danach exportiert ihr eine CSV-Tabelle für Excel. Ob sie zu eurem Importformat passt, prüfen wir vorab.</p><p>Entscheidend ist, was es <b>nicht</b> tut: Es gibt nichts ungeprüft weiter. Jeder Wert ist im Original markiert, unsichere Felder bleiben leer oder werden gekennzeichnet, und exportiert wird erst, wenn ihr geprüft habt.</p><div class="wf-save">
+<svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewBox="0 0 24 24" width="17"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          Keine Pauschalzahl: Die Anwendung erfasst Bearbeitungszeit und Kosten je Beleg, damit ihr mit eurem bisherigen Aufwand vergleichen könnt.
+        </div></div></details><details class="more workflow-more"><summary>Prüfung und weitere Anwendungen</summary><div class="more-body"><p>Für diese Rechnungsanwendung bleiben Prüfung und Export auf eurem Rechner. Für die Texterkennung werden Belege an Mistral über den EU-Endpunkt übertragen. Die lokale Anwendung hat keine wiederkehrenden Lizenzgebühren; Verbrauchskosten klären wir im Angebot. Bei Verbindungen über Make gelten die Tarife der beteiligten Dienste.</p><h3 class="tile-head">Warum ihr den Zahlen trauen könnt</h3><div class="service-rows"><div class="tile"><h3>Fundstelle zu jedem Wert</h3><p>Ausschnitt aus dem Original, mit Seitenzahl</p></div><div class="tile"><h3>Unklares bleibt offen</h3><p>Lieber eine Lücke als ein falscher Wert</p></div><div class="tile"><h3>Es rechnet nach</h3><p>Netto plus Steuer gegen Brutto geprüft</p></div></div><details class="more"><summary>Die drei Prüfungen im Detail</summary><div class="more-body"><p><b>Fundstelle zu jedem Wert</b> Neben jeder Angabe steht der Ausschnitt aus eurem Originalbeleg, mit Seitenzahl. Ihr müsst nicht glauben, dass der Betrag stimmt, ihr seht die Stelle, aus der er kommt.</p><p><b>Unklares bleibt offen</b> Findet das Werkzeug zwei mögliche Treffer, entscheidet es nicht. Das Feld bleibt leer und wird als prüfpflichtig markiert. Lieber eine Lücke, die auffällt, als eine falsche Zahl, die niemand bemerkt.</p><p><b>Es rechnet nach</b> Netto plus Steuer wird gegen den gedruckten Bruttobetrag geprüft. Stimmt es nicht, gibt es einen Hinweis. Sind die Summen nicht eindeutig lesbar, steht dort ausdrücklich „nicht geprüft“ statt eines stillen Häkchens.</p></div></details><h3 class="tile-head">Auch das lässt sich automatisieren</h3><div class="service-rows"><div class="tile"><h3>Zuordnung in der Hausverwaltung</h3><p>Objekt, Einheit, Kostenart</p></div><div class="tile"><h3>Excel-Konsolidierung</h3><p>Mehrere Listen, eine Wochenübersicht</p></div><div class="tile"><h3>E-Mail-Protokoll</h3><p>Eingangsmails als Liste mit Status</p></div><div class="tile"><h3>Sonderfälle</h3><p>Spezialfälle nach schriftlicher Schätzung</p></div></div><details class="more"><summary>Die Bausteine im Detail</summary><div class="more-body"><p><b>Zuordnung in der Hausverwaltung</b> Welches Objekt, welche Einheit, welche Kostenart, umlagefähig oder nicht. Diese Zuordnung nimmt euch kein Steuerberater ab und keine Standardsoftware zuverlässig. Genau dort setzt der Ausbau an.</p><p><b>Excel-Konsolidierung</b> Mehrere Listen automatisch zu einer Wochenübersicht zusammenführen, inkl. Auffälligkeits-Markierung.</p><p><b>E-Mail-Protokoll</b> Eingangsmails als strukturierte Excel-Liste: Absender, Thema, Kategorie, Status.</p><p><b>Sonderfälle</b> Spezialfälle und mehrere verknüpfte Quellen, nach schriftlicher Aufwandsschätzung.</p></div></details></div></details>
+
+<div class="workflow-comparison-block" id="vergleich">
+<div class="section-head">
+
+<h3>Rechnungsdaten übernehmen statt abtippen</h3>
+</div>
+<table class="workflow-comparison"><thead><tr><th scope="col">Von Hand</th><th scope="col">Mit der Anwendung</th></tr></thead><tbody><tr><td>Jedes PDF einzeln öffnen</td><td>PDFs in einen Ordner legen</td></tr><tr><td>Datum, Nummer, Betrag abtippen</td><td>Doppelklick auf „Start“</td></tr><tr><td>In Excel kopieren und prüfen</td><td>Werte am Original prüfen</td></tr></tbody></table>
+</div>
+<details class="more workflow-tools" id="ki"><summary>Wo KI hilft und wo ein fester Ablauf reicht</summary>
+<div class="more-body">
+<div class="section-head"><h3>Welche Aufgabe übernimmt welches Werkzeug?</h3></div>
+<div class="method-columns"><div class="tile"><h3>Belege lesen</h3><p>KI erkennt Lieferant, Datum und Beträge, ihr prüft am Original</p></div><div class="tile"><h3>Programme verbinden</h3><p>Buchung zu Rechnungsentwurf läuft als fester Ablauf, ohne KI</p></div><div class="tile"><h3>Mensch prüft</h3><p>Nichts geht ungeprüft raus</p></div></div>
+<details class="more"><summary>Mehr zu KI-Automatisierung im Büro</summary><div class="more-body"><p>KI-Automatisierung heißt bei mir: Sie liest und sortiert dort, wo Dokumente unterschiedlich aussehen, zum Beispiel Rechnungen und Belege. Wo ein Ablauf immer gleich ist, etwa eine Buchung in einen Rechnungsentwurf zu übertragen, reicht ein fester Ablauf ohne KI. Ich sage euch, was zu eurem Büro passt, und baue es als Festpreis.</p><p>Wer KI im Unternehmen einführen will, fängt mit einem Ablauf an. Im Prozesscheck (99 €) gehen wir euren Büroalltag durch und finden die Aufgabe, die am meisten Zeit frisst.</p><p>Messdaten und Prüfberichte in der Industrie haben eine eigene Seite: <a href="/industrie">Industrie</a>.</p><p>Welche Büroaufgaben sich für KI eignen, was es kostet und welche Regeln gelten, steht im <a href="/ki-im-buero">KI-Ratgeber</a>.</p></div></details>
+</div>
+</details></div>
+</section>
+<section class="section-alt" id="faq">
+<div class="container">
+<div class="section-head">
+<h2>Fragen zur Anwendung</h2>
+</div>
+<div class="faq-list">
+<details class="faq-item">
+<summary>Funktioniert das auch mit gescannten Rechnungen?<svg aria-hidden="true" class="chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="faq-body">Ja, Scans und Bild-PDFs gehen zur Texterkennung an Mistral. Wie gut die Erkennung bei euren Belegen ist, testen wir vor dem Einsatz mit euren Dokumenttypen.</div>
+</details>
+<details class="faq-item">
+<summary>Was passiert mit meinen Daten?<svg aria-hidden="true" class="chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="faq-body">Während der Umsetzung arbeite ich möglichst mit anonymisierten Beispiel-Dokumenten. Im Betrieb liegen eure Dokumente auf eurem Rechner; zur Texterkennung werden sie an Mistral über den EU-Endpunkt übertragen. Auftragsverarbeitung, Speicherdauer und Ausschluss vom Modelltraining klären wir vor dem ersten Einsatz mit echten Daten.</div>
+</details>
+<details class="faq-item">
+<summary>Brauche ich für den Workflow eine Cloud-Lösung?<svg aria-hidden="true" class="chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="faq-body">Ihr braucht keine Cloud-Plattform und kein eigenes Konto. Die Anwendung läuft auf eurem Rechner, sendet Belege zur Texterkennung aber an Mistral über den EU-Endpunkt; Prüfung und Export bleiben lokal. E-Rechnungen im XML-Format liest sie ohne externen Dienst.</div>
+</details>
+<details class="faq-item">
+<summary>Was kostet der laufende Betrieb nach dem Pilot?<svg aria-hidden="true" class="chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="faq-body">Keine Lizenz, kein Abo. Für die Texterkennung berechnet Mistral eine Gebühr je Seite. Die rechne ich für eure Belegmenge vorab aus und weise sie im Angebot getrennt aus.</div>
+</details>
+<details class="faq-item">
+<summary>Was, wenn das System einen Fehler macht?<svg aria-hidden="true" class="chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="faq-body">Jeder Workflow markiert unsichere Stellen für die manuelle Prüfung. Es wird nichts ungefragt versendet oder gebucht. Ihr behaltet die letzte Kontrolle. Der Workflow nimmt nur die Tipparbeit ab.</div>
+</details>
+<details class="faq-item">
+<summary>Brauche ich IT-Kenntnisse?<svg aria-hidden="true" class="chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="faq-body">Nein. Ihr bekommt eine Verknüpfung auf den Desktop oder einen Ordner, in den ihr Dateien legt. Mehr nicht. Die Anleitung passt auf eine Seite.</div>
+</details>
+</div>
+</div>
+</section>
+<!-- KONTAKT -->
+<section id="kontakt" style="">
+<div class="container">
+<div class="contact-band">
+<h2>Passt das zu euren Belegen?</h2>
+<p>Beschreibt mir die Aufgabe, die ihr noch von Hand erledigt. Im kostenlosen Erstgespräch klären wir, ob ich helfen kann.</p>
+<div class="contact-actions">
+<a class="btn btn-primary btn-lg" href="tel:+491736762711">
+<svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24" width="17"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          0173 6762711
+        </a>
+<a class="btn btn-ghost-light btn-lg" href="https://wa.me/491736762711?text=Moin!%20Ich%20interessiere%20mich%20f%C3%BCr%20einen%20Workflow.">
+<svg aria-hidden="true" fill="currentColor" height="17" viewBox="0 0 24 24" width="17"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg>
+          WhatsApp
+        </a>
+<a class="btn btn-ghost-light btn-lg" href="mailto:info@systemic-automation.de?subject=Unser%20Ablauf&amp;body=Moin%20Emre%2C%20wir%20nutzen%20folgende%20Programme%3A%20%E2%80%A6%0ADiesen%20Schritt%20erledigen%20wir%20noch%20von%20Hand%3A%20%E2%80%A6%0ASo%20erreicht%20ihr%20mich%3A%20%E2%80%A6">Ablauf per E-Mail beschreiben</a>
+</div>
+<p class="contact-fine">Mo bis Fr 9 bis 17 Uhr. WhatsApp jederzeit. Hamburg vor Ort, sonst remote.</p>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container">
+<div class="footer-inner">
+<div class="footer-brand"><span class="brand-mark">SA</span> Systemic Automation</div>
+<div class="footer-contact">
+<a href="tel:+491736762711">
+<svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24" width="15"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          0173 6762711
+        </a>
+
+<a href="https://wa.me/491736762711?text=Moin!%20Ich%20interessiere%20mich%20f%C3%BCr%20einen%20Workflow.">
+<svg aria-hidden="true" fill="currentColor" height="15" viewBox="0 0 24 24" width="15"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg>
+          WhatsApp
+        </a>
+
+<a href="mailto:info@systemic-automation.de">
+<svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24" width="15"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-10 5L2 7"></path></svg>
+          info@systemic-automation.de
+        </a>
+</div>
+</div>
+<div class="footer-legal">
+<nav aria-label="Rechtliches">
+<a href="/industrie">Industrie</a>
+<a href="/ki-im-buero">KI im Büro</a>
+<a href="/sichtbarkeit">Sichtbarkeit</a>
+<a href="/rechnungen">Rechnungen auslesen</a>
+<a href="/impressum">Impressum</a>
+<a href="/datenschutz">Datenschutz</a>
+</nav>
+<span>© 2026 Systemic Automation, Inhaber Emre Küllüoğlu</span>
+</div>
+</div>
+</footer>
+<script src="/navigation.js?v=1" defer></script>
+</body>
+</html>
