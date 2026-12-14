@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>Online-Rezeption, Vorführversion</title>
+<style>
+  :root{--ink:#1f2a33;--mute:#667380;--bg:#f4efe9;--card:#fff;--line:#e3dbd2;--main:#2f5d6e;--soft:#e8f0f2;--warn:#8a4b00;--warnbg:#fdf0dc;--font:system-ui,"Segoe UI",sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 var(--font)}
+  .note{background:var(--ink);color:#fff;text-align:center;padding:6px 12px;font-size:14px}
+  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:100vh}
+  section{padding:32px clamp(16px,3vw,48px) 48px}
+  section+section{background:#dde7ea;border-left:8px solid var(--ink)}
+  section>*{max-width:640px;margin-inline:auto}
+  @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}section+section{border-left:0;border-top:12px solid var(--ink)}}
+  h2{font-size:28px;margin-block:0 20px;text-align:center;font-weight:700}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  h1{font-size:25px;margin:0 0 4px}
+  p{margin:6px 0 12px}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px}
+  button:hover{border-color:var(--main)}
+  :focus-visible{outline:3px solid var(--main);outline-offset:2px}
+  .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+  .tiles button{overflow-wrap:break-word;hyphens:auto;min-height:72px;text-align:left;background:var(--soft);border-color:transparent;font-weight:600}
+  .tiles .wide{grid-column:1/-1;background:var(--warnbg);color:var(--warn);min-height:0}
+  .primary{background:var(--main);border-color:var(--main);color:#fff;font-weight:600;width:100%;margin-top:14px}
+  .back{border:0;padding:0;color:var(--main);margin-bottom:10px}
+  label{display:block;margin-top:12px;font-weight:600;font-size:14px}
+  input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-top:4px;background:#fff;font-weight:400}
+  table{width:100%;border-collapse:collapse}
+  td{padding:9px 0;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:right;color:var(--mute);white-space:nowrap}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .tabs button[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+  .item{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+  .item>div{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+  .item small{display:block;color:var(--mute)}
+  .flag{display:inline-block;background:var(--warnbg);color:var(--warn);border-radius:6px;padding:1px 7px;font-size:13px}
+  .done{opacity:.55}
+  .ask{display:flex;gap:8px;flex:1 0 100%}
+  .ask input{margin:0;min-width:0;font-size:15px}
+</style>
+</head>
+<body>
+<div class="note">Vorführversion, keine echte Praxis. Es wird nichts gesendet oder gespeichert. Bitte keine echten Daten eintragen.</div>
+<main>
+  <section>
+    <h2>Patientin</h2>
+    <div class="box" id="patient" aria-live="polite"></div>
+  </section>
+  <section>
+    <h2>Praxisteam</h2>
+    <div class="box">
+      <h1>Eingang</h1>
+      <p id="count"></p>
+      <div class="tabs" id="tabs"></div>
+      <div id="list"></div>
+    </div>
+  </section>
+</main>
+<script src="/rezeption-demo/app-v1.js"></script>
+</body>
+</html>
