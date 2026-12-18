@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>CO2-Bilanz aus unsauberen Dateien, Demo</title>
+<style>
+  :root{--ink:#0b1220;--mute:#5b6b82;--bg:#eef2f8;--card:#fff;--line:#d5deeb;--blue:#1d4ed8;--soft:#e3ebfb;--red:#b3261e;--redbg:#fdecea;--warn:#7a4b00;--warnbg:#fdf2dc;--font:system-ui,"Segoe UI",sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--font)}
+  main{max-width:960px;margin:auto;padding:24px 16px 64px}
+  h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:8px 0 12px}
+  h2{font-size:22px;margin:0 0 12px}
+  h3{font-size:15px;margin:16px 0 6px;color:var(--mute)}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
+  .mute{color:var(--mute);font-size:15px}
+  .big{font-size:34px;font-weight:700;margin:8px 0 0}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  button,input,select,.file{font:inherit;color:inherit}
+  select{border:1px solid var(--line);border-radius:10px;padding:9px;background:#fff;min-width:0;width:100%}
+  button,.file{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px}
+  button:hover,.file:hover{border-color:var(--blue)}
+  .primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+  .file input{position:absolute;opacity:0;width:1px;height:1px}
+  .file:focus-within,:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  input[type=text],input[type=number]{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;min-width:0}
+  #q{flex:1 1 260px}
+  .chips button{background:var(--soft);border-color:transparent;font-size:15px;padding:7px 12px}
+  .bar{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) 80px;gap:10px;align-items:center;width:100%;border:0;padding:5px 0;text-align:left;font-size:15px;background:none}
+  .bar strong{text-align:right;white-space:nowrap}
+  .track{display:block;background:var(--soft);border-radius:6px;height:14px;overflow:hidden}
+  .fill{display:block;height:100%;background:var(--blue)}
+  .fill.over{background:var(--red)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  td.n{text-align:right;white-space:nowrap}
+  tr.out td{background:var(--redbg)}
+  tr.warn td{background:var(--warnbg)}
+  .factors{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .factors label{display:grid;gap:4px;font-size:14px}
+  summary{cursor:pointer;font-weight:600}
+  dialog{border:1px solid var(--line);border-radius:16px;width:min(860px,94vw);max-height:80vh;padding:20px}
+  #error{color:var(--red);font-weight:600}
+  footer{margin-top:28px;font-size:14px;color:var(--mute)}
+  a{color:var(--blue)}
+  @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+  @media print{.noprint,dialog{display:none}body{background:#fff}.box{break-inside:avoid;border:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+  <h1>CO2-Bilanz aus unsauberen Dateien</h1>
+  <p>Ein Export geht rein. Sie sehen, was gerechnet wird, was nicht und warum. Jede Zahl lässt sich bis zur Zeile zurückverfolgen.</p>
+  <p class="mute">Die Datei bleibt in Ihrem Browser und wird nicht hochgeladen. Die Emissionsfaktoren sind Platzhalter, hier gehört Ihr Rechenmodell hin.</p>
+
+  <section class="box noprint">
+    <h2>1. Daten einlesen</h2>
+    <div class="row">
+      <button type="button" class="primary" id="demo">Demodaten laden</button>
+      <label class="file">Eigene Excel- oder CSV-Datei wählen<input type="file" id="file" accept=".xlsx,.csv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+    </div>
+    <p class="mute">Excel (.xlsx) oder CSV mit beliebigen Spaltennamen. Was nicht erkannt wird, ordnen Sie selbst zu.</p>
+    <p id="error" role="alert"></p>
+    <label id="sheet" hidden>Tabellenblatt <select id="sheet-select"></select></label>
+    <details id="map" hidden>
+      <summary>Zuordnung der Spalten prüfen oder ändern</summary>
+      <p class="mute" id="wide" hidden>Die Monate stehen in dieser Datei als eigene Spalten, Datum und Menge kommen von dort.</p>
+      <div class="factors" id="fields"></div>
+    </details>
+  </section>
+
+  <div id="results" hidden>
+    <section class="box">
+      <h2>2. Ergebnis</h2>
+      <p class="mute" id="source"></p>
+      <p class="big" id="sum"></p>
+      <p class="mute" id="counts"></p>
+      <div class="grid">
+        <div><h3>Nach Scope</h3><div id="by-scope"></div></div>
+        <div><h3>Nach Standort</h3><div id="by-site"></div></div>
+        <div><h3>Nach Energieträger</h3><div id="by-kind"></div></div>
+        <div><h3>Nach Monat</h3><div id="by-month"></div></div>
+      </div>
+      <h3>Klimaziel dieses Kunden</h3>
+      <div class="row">
+        <label>Jahresbudget in t <input type="number" id="budget" value="100" min="1" step="1"></label>
+        <span id="budget-text"></span>
+      </div>
+      <div class="track"><span class="fill" id="budget-fill"></span></div>
+    </section>
+
+    <section class="box">
+      <h2>3. Was mit den Daten nicht stimmt</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Zeile</th><th>Inhalt</th><th>Befund</th><th>Folge</th></tr></thead>
+          <tbody id="issues"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="box noprint">
+      <h2>4. Fragen Sie Ihre Daten</h2>
+      <form class="row" id="ask">
+        <input type="text" id="q" aria-label="Frage an die Daten" placeholder="Zum Beispiel: Wie viel Strom in Kiel im Juni?">
+        <button type="submit" class="primary">Fragen</button>
+      </form>
+      <div class="row chips">
+        <button type="button" data-q>Welcher Standort hat die höchsten Emissionen?</button>
+        <button type="button" data-q>Vergleiche Quartal 1 und Quartal 2</button>
+        <button type="button" data-q>Woher kommt Scope 1?</button>
+        <button type="button" data-q>Wie viel Strom in Kiel im Juni?</button>
+      </div>
+      <div id="answer" aria-live="polite"></div>
+      <p class="mute">In dieser Demo deuten feste Regeln die Frage, ohne KI-Dienst. Im Produkt würde ein Sprachmodell die Frage in dieselbe Abfrage übersetzen. Gerechnet wird weiter nach festen Regeln.</p>
+    </section>
+
+    <section class="box noprint">
+      <h2>5. Mitnehmen</h2>
+      <div class="row">
+        <button type="button" id="export">Rechenweg als CSV</button>
+        <button type="button" id="print">Bericht drucken oder als PDF</button>
+      </div>
+    </section>
+  </div>
+
+  <details class="box noprint">
+    <summary>Rechenfaktoren ansehen und ändern</summary>
+    <p class="mute">Gerundete Platzhalter, nicht für eine echte Bilanz.</p>
+    <div class="factors" id="factors"></div>
+  </details>
+
+  <section class="box">
+    <h2>Kaufen oder selbst bauen: mein erster Vorschlag</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Baustein</th><th>Vorschlag</th><th>Grund</th></tr></thead>
+        <tbody>
+          <tr><td>Rechenlogik und Faktoren</td><td>selbst bauen</td><td>Das ist Ihr Fachwissen. Es bleibt auf Ihrer Seite.</td></tr>
+          <tr><td>Dateien einlesen und prüfen</td><td>selbst bauen</td><td>Jeder Kunde liefert anders. Den Aufwand je Format schätze ich im Vorprojekt.</td></tr>
+          <tr><td>Anbindung an ERP und Buchhaltung</td><td>zuerst Dateiimport</td><td>Eine feste Anbindung lohnt sich, wenn die gesparte Arbeit Bau und Pflege bezahlt. Das kann auch ein einzelner großer Kunde sein.</td></tr>
+          <tr><td>Fragen in Alltagssprache</td><td>Sprachmodell zukaufen</td><td>Es braucht nur die Frage und die Feldnamen, nicht die Datensätze. Auch eine Frage kann Vertrauliches enthalten, deshalb mit Vertrag zur Auftragsverarbeitung.</td></tr>
+          <tr><td>KI auf Kundenseite</td><td>eigene Leseschnittstelle</td><td>Die fremde KI stellt feste Abfragen und sieht nur Ergebnisse.</td></tr>
+          <tr><td>Hosting</td><td>Server in der EU, je Kunde getrennt</td><td>Vertrag zur Auftragsverarbeitung mit jedem Anbieter vor dem ersten echten Datensatz.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>Systemic Automation, Hamburg. <a href="/impressum">Impressum</a> <a href="/datenschutz">Datenschutz</a></footer>
+</main>
+
+<dialog id="trace">
+  <form method="dialog" class="row"><button>Schließen</button></form>
+  <h2 id="trace-title"></h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Zeile</th><th>Inhalt der Datei</th><th>Rechnung</th><th>Ergebnis</th></tr></thead>
+      <tbody id="trace-body"></tbody>
+    </table>
+  </div>
+</dialog>
+<script src="app-v1.js"></script>
+</body>
+</html>
