@@ -131,3 +131,4 @@ footer p a{text-decoration:underline;text-underline-offset:4px}
 .hero-flow figcaption{font-size:13px;color:var(--sa-muted)}
 @media(max-width:1000px){.sa-home .hero-grid{display:block}.hero-flow{max-width:420px}}
 .service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:1000px){.service-grid{grid-template-columns:1fr}}
+.about-photo{display:block;width:100%;max-width:300px;height:auto;border-radius:var(--sa-radius);margin:0 0 16px}
