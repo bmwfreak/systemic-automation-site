@@ -123,12 +123,16 @@ footer p a{text-decoration:underline;text-underline-offset:4px}
 
 /* Hero: Ablauf rechts */
 .sa-home .hero-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:center}
-.hero-flow{margin:0 0 40px}.hero-flow ol{list-style:none;margin:0;padding:0}
-.hero-flow li{position:relative;border:1px solid var(--sa-line);border-radius:var(--sa-radius);background:var(--sa-white);padding:16px 20px;margin:0 0 32px}
-.hero-flow li:not(:last-child)::after{content:"";position:absolute;left:28px;top:100%;height:32px;width:2px;background:var(--sa-blue)}
-.hero-flow li.is-end{border-color:var(--sa-blue);background:var(--sa-blue);margin-bottom:16px}.hero-flow li.is-end small,.hero-flow li.is-end strong{color:var(--sa-white)}
-.hero-flow small{display:block;font-size:13px;color:var(--sa-muted)}.hero-flow strong{font-size:18px;color:var(--sa-ink)}
-.hero-flow figcaption{font-size:13px;color:var(--sa-muted)}
 @media(max-width:1000px){.sa-home .hero-grid{display:block}.hero-flow{max-width:420px}}
 .service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:1000px){.service-grid{grid-template-columns:1fr}}
-.about-photo{display:block;width:100%;max-width:300px;height:auto;border-radius:var(--sa-radius);margin:0 0 16px}
+.about-photo{display:block;width:220px;max-width:100%;height:auto;border-radius:50%;margin:0 auto 16px}
+.hero-flow{margin:0 0 40px}.hero-flow svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--sa-font)}
+.hero-flow .n{fill:var(--sa-white);stroke:var(--sa-line);filter:drop-shadow(0 8px 14px rgba(23,32,28,.08))}
+.hero-flow .i{fill:none;stroke:var(--sa-blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hero-flow text{fill:var(--sa-ink);font-size:15px;font-weight:600;text-anchor:middle}
+.hero-flow .hub{fill:var(--sa-blue);filter:drop-shadow(0 12px 22px rgba(29,78,216,.35))}.hero-flow text.h{fill:var(--sa-white);font-size:19px}
+.hero-flow .l{fill:none;stroke:var(--sa-line);stroke-width:2}
+.hero-flow .f{fill:none;stroke:var(--sa-blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:10 150;animation:flow 3s linear infinite}
+@keyframes flow{from{stroke-dashoffset:160}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.hero-flow .f{animation:none;stroke-dasharray:none;opacity:.5}}
+.hero-flow figcaption{font-size:13px;color:var(--sa-muted);text-align:center;margin-top:16px}
