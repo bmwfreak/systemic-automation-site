@@ -148,5 +148,6 @@ a:not(.btn):not(.nav-cta){color:#8fb0ff}
 header .nav-links a,.brand,.footer-legal a{color:var(--sa-ink)!important}
 .btn-primary,.nav-cta,.hero .btn-primary{color:#fff!important}
 .contact-band .btn-primary{background:#fff!important;border-color:#fff!important;color:#14337f!important}
+.service-card span,.make-proof-open,.more>summary,details.more summary,.big-step .num{color:#8fb0ff!important}
 .hero-flow .n{fill:#1b1d21}.hero-flow .i{stroke:#8fb0ff}.hero-flow text.h{fill:#fff}
 }
