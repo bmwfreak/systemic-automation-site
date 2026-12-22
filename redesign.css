@@ -120,3 +120,14 @@ footer p a{text-decoration:underline;text-underline-offset:4px}
 .service-grid,.built-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}.built-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.service-card,.built-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;border-top:2px solid var(--sa-ink);padding-top:20px;min-width:0;color:var(--sa-ink);text-decoration:none}.service-card h3,.built-card h3{margin:0}.service-card p,.built-card p{margin:0;font-size:16px;color:var(--sa-muted)}.service-card span,.built-card>a,.built-card>button{margin-top:auto;padding:8px 0;font-family:var(--sa-font);font-size:15px;font-weight:600;color:var(--sa-blue);text-decoration:underline;text-underline-offset:4px}.built-card>button.make-proof-open{width:auto;border:0;background:none;cursor:pointer}.built-quote blockquote{margin:0;font-size:18px;line-height:1.5;color:var(--sa-ink)}.built-quote>a{margin-top:auto}.service-note{margin:32px 0 0}
 @media(max-width:1000px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.built-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.service-grid{grid-template-columns:1fr}}
+
+/* Hero: Ablauf rechts */
+.sa-home .hero-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero-flow{margin:0 0 40px}.hero-flow ol{list-style:none;margin:0;padding:0}
+.hero-flow li{position:relative;border:1px solid var(--sa-line);border-radius:var(--sa-radius);background:var(--sa-white);padding:16px 20px;margin:0 0 32px}
+.hero-flow li:not(:last-child)::after{content:"";position:absolute;left:28px;top:100%;height:32px;width:2px;background:var(--sa-blue)}
+.hero-flow li.is-end{border-color:var(--sa-blue);background:var(--sa-blue);margin-bottom:16px}.hero-flow li.is-end small,.hero-flow li.is-end strong{color:var(--sa-white)}
+.hero-flow small{display:block;font-size:13px;color:var(--sa-muted)}.hero-flow strong{font-size:18px;color:var(--sa-ink)}
+.hero-flow figcaption{font-size:13px;color:var(--sa-muted)}
+@media(max-width:1000px){.sa-home .hero-grid{display:block}.hero-flow{max-width:420px}}
+.service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:1000px){.service-grid{grid-template-columns:1fr}}
