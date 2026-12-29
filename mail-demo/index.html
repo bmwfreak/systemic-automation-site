@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>13 Mails rein, fertige Arbeit raus | Systemic Automation</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#14161c;--mute:#5d6270;--line:#e4e2db;--blue:#1d4ed8;--red:#b42318;--green:#157347;--mark:#ffe58a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;padding:24px 16px 40px}
+main{max-width:1120px;margin:auto}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.08;letter-spacing:-.025em}
+p.sub{color:var(--mute);margin:8px 0 16px;font-size:16px}
+button{font:inherit;cursor:pointer}
+.btn{font-weight:600;border:0;border-radius:999px;padding:11px 24px;background:var(--blue);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:none;color:var(--blue);border:1px solid var(--blue)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.head{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0 14px}
+.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#state{font-weight:600;font-variant-numeric:tabular-nums}
+.track{height:4px;background:var(--line);border-radius:4px;margin-top:14px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.wide{grid-column:1/-1}
+h2{font-size:15px;display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+summary::before{content:"▸";color:var(--blue)}
+details[open] summary::before{content:"▾"}
+summary span{margin-left:auto;font-weight:400;color:var(--mute)}
+.tag{display:inline-block;font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mute);margin-left:6px;white-space:nowrap}
+li.dup{background:#fdf0ee;color:var(--red);padding:8px 10px;border-radius:8px}
+.ok-btn{border:1px solid var(--blue);background:none;color:var(--blue);border-radius:999px;font-size:12.5px;padding:2px 12px;margin-top:4px}
+h2 span{color:var(--mute);font-weight:400;font-variant-numeric:tabular-nums}
+ul{list-style:none;padding:0}
+li{border-top:1px solid var(--line);padding:7px 0;min-width:0}
+li small{display:block;color:var(--mute);font-size:12.5px;overflow-wrap:anywhere}
+#inbox li{display:flex;justify-content:space-between;gap:10px}
+#inbox li b{display:block;font-weight:600}
+#inbox li.now{background:#e7edff}
+#inbox li i{font-style:normal;color:var(--mute);font-size:12.5px;white-space:nowrap}
+.empty{color:var(--mute);padding:24px 0;text-align:center}
+.when{display:inline-block;min-width:66px;font-weight:600;color:var(--blue)}
+li.red .when{color:var(--red)}
+.inv{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit}
+.inv b{white-space:nowrap}
+.inv em{font-style:normal;color:var(--blue);font-size:12.5px;text-decoration:underline}
+li.paid .inv>span::before{content:"✓ ";color:var(--green);font-weight:700}
+.sum{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:8px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.sum.b{border-top:1px solid var(--line);margin-top:6px}
+.pay{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+dialog{margin:auto;border:0;border-radius:6px;padding:28px;width:min(420px,calc(100vw - 32px));box-shadow:0 24px 70px #0006;color:var(--ink)}
+dialog::backdrop{background:#0b0d12aa}
+dialog h3{font-size:19px}
+dialog table{width:100%;border-collapse:collapse}
+dialog td{border-top:1px solid var(--line);padding:8px 0}
+dialog td+td{text-align:right;white-space:nowrap;padding-left:12px}
+.sum2 td{font-weight:700;border-top:2px solid var(--ink)}
+dialog dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:18px 0}
+dialog dt{color:var(--mute)}
+dialog dd{text-align:right}
+mark{background:var(--mark);padding:2px 6px;border-radius:3px;font-weight:700}
+dialog p{color:var(--mute);font-size:13px;margin-bottom:16px}
+footer{margin-top:26px;font-size:16px}
+a{color:var(--blue)}
+[hidden]{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.out{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Zwei Postfächer, fertige Arbeit.</h1>
+<p class="sub">13 Mails für zwei Firmen: Rechnungen in die Liste, Termine als Vorschlag, Anfragen als Aufgabe.</p>
+<div class="head"><div class="bar">
+<button class="btn" id="go">Postfach abarbeiten</button>
+<button class="btn ghost" id="back" hidden>Von vorn</button>
+<span id="state" aria-live="polite"></span>
+</div>
+<div class="track"><i id="prog"></i></div></div>
+<div class="grid">
+<section class="box"><h2>Posteingang <span id="n-in"></span></h2><ul id="inbox"></ul><p class="empty" id="empty" hidden>Postfach leer.</p></section>
+<div class="out">
+<section class="box wide"><h2>Offene Rechnungen <span id="n-r"></span></h2><ul id="r"></ul>
+<div class="sum"><span>GmbH A</span><span id="sum-A"></span></div>
+<div class="sum b"><span>GmbH B</span><span id="sum-B"></span></div>
+<div class="pay"><button class="btn" id="pay" disabled>Zahlungsdatei erstellen</button><span id="paid" aria-live="polite"></span></div></section>
+<section class="box"><h2>Aufgaben <span id="n-a"></span></h2><ul id="a"></ul></section>
+<section class="box"><h2>Kalender <span id="n-k"></span></h2><ul id="k"></ul></section>
+<section class="box wide"><details><summary>Werbung aussortiert <span id="n-w"></span></summary><ul id="w"></ul></details></section>
+</div>
+</div>
+<footer>Soll Ihr Postfach das auch können? <a href="tel:+491736762711">0173 6762711</a>, Emre Küllüoglu, Systemic Automation</footer>
+</main>
+<dialog id="doc"><h3 id="d-from"></h3><p id="d-to"></p>
+<dl><dt>Rechnung Nr.</dt><dd><mark id="d-no"></mark></dd></dl>
+<table><tr><td id="d-what"></td><td id="d-net"></td></tr><tr><td>Umsatzsteuer 19 %</td><td id="d-tax"></td></tr><tr class="sum2"><td>Rechnungsbetrag</td><td><mark id="d-eur"></mark></td></tr></table>
+<dl><dt id="d-how"></dt><dd><mark id="d-due"></mark></dd></dl>
+<p>Gelb: aus der PDF ausgelesen und in die Liste übernommen.</p>
+<form method="dialog"><button class="btn ghost">Schließen</button></form></dialog>
+<script src="app-v1.js"></script>
+</body>
+</html>
