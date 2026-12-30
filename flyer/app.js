@@ -1802,7 +1802,12 @@ function buildUI() {
   $("#saveOne").onclick = () => save([fmt]);
   $("#saveAll").onclick = () => save(["feed", "story", "hl", "af", "as"], true);
   $("#saveCar").onclick = () => save(["car"], true);
-  $("#more").onclick = () => { document.body.classList.toggle("more"); simpleView(); preview(); };
+  $("#more").onclick = () => {
+    const open = document.body.classList.toggle("more");
+    if (open) $("#card-woche").open = true;
+    simpleView(); preview();
+    if (open) requestAnimationFrame(() => $("#more").scrollIntoView());
+  };
   $("#fix").onclick = () => { $("#result").replaceChildren(el("li", { textContent: "So steht’s gerade auf dem Flyer: " + $("#check").textContent.replace("Prüf kurz: ", "") })); scrollTo(0, 0); $("#say").focus(); };
   $("#otherDesign").onclick = () => { const ids = allDesigns().map(([id]) => id); snapshot(); R().week.design = designFor(ids[(ids.indexOf(R().week.design.id) + 1) % ids.length]); persist(); refresh(); };
   const run = () => { const t = $("#say").value.trim(); if (!t) return $("#say").focus(); busy($("#go"), async () => { const r = await speak(t); report(r); if (r.done.length) { $("#say").value = ""; $("#say").blur(); if (matchMedia("(max-width:760px)").matches) requestAnimationFrame(() => $("#view").scrollIntoView()); } }).then(simpleView); };
