@@ -1,0 +1,52 @@
+{
+ "[{\"blech\": 1.5, \"bohr_rand\": 15, \"bohr_x\": 85, \"bohrung\": 6.6, \"breite\": 400, \"hoehe\": 250, \"k\": 0.325, \"laenge\": 500, \"material\": \"Edelstahl 1.4301\", \"radius\": 1.5}, \"ISO 2768-1 m\"]": {
+  "ordner": "500x400x250-1.5",
+  "nummer": "AH-050040025-15",
+  "text": "500 × 400 × 250, Blech 1,5"
+ },
+ "[{\"blech\": 1.5, \"bohr_rand\": 15, \"bohr_x\": 100, \"bohrung\": 6.6, \"breite\": 400, \"hoehe\": 250, \"k\": 0.325, \"laenge\": 600, \"material\": \"Edelstahl 1.4301\", \"radius\": 1.5}, \"ISO 2768-1 m\"]": {
+  "ordner": "600x400x250-1.5",
+  "nummer": "AH-060040025-15",
+  "text": "600 × 400 × 250, Blech 1,5"
+ },
+ "[{\"blech\": 1.5, \"bohr_rand\": 15, \"bohr_x\": 115, \"bohrung\": 6.6, \"breite\": 400, \"hoehe\": 250, \"k\": 0.325, \"laenge\": 700, \"material\": \"Edelstahl 1.4301\", \"radius\": 1.5}, \"ISO 2768-1 m\"]": {
+  "ordner": "700x400x250-1.5",
+  "nummer": "AH-070040025-15",
+  "text": "700 × 400 × 250, Blech 1,5"
+ },
+ "[{\"blech\": 1.5, \"bohr_rand\": 15, \"bohr_x\": 135, \"bohrung\": 6.6, \"breite\": 400, \"hoehe\": 250, \"k\": 0.325, \"laenge\": 800, \"material\": \"Edelstahl 1.4301\", \"radius\": 1.5}, \"ISO 2768-1 m\"]": {
+  "ordner": "800x400x250-1.5",
+  "nummer": "AH-080040025-15",
+  "text": "800 × 400 × 250, Blech 1,5"
+ },
+ "[{\"blech\": 1.5, \"bohr_rand\": 15, \"bohr_x\": 150, \"bohrung\": 6.6, \"breite\": 400, \"hoehe\": 250, \"k\": 0.325, \"laenge\": 900, \"material\": \"Edelstahl 1.4301\", \"radius\": 1.5}, \"ISO 2768-1 m\"]": {
+  "ordner": "900x400x250-1.5",
+  "nummer": "AH-090040025-15",
+  "text": "900 × 400 × 250, Blech 1,5"
+ },
+ "[{\"blech\": 1.5, \"bohr_rand\": 15, \"bohr_x\": 165, \"bohrung\": 6.6, \"breite\": 400, \"hoehe\": 250, \"k\": 0.325, \"laenge\": 1000, \"material\": \"Edelstahl 1.4301\", \"radius\": 1.5}, \"ISO 2768-1 m\"]": {
+  "ordner": "1000x400x250-1.5",
+  "nummer": "AH-100040025-15",
+  "text": "1000 × 400 × 250, Blech 1,5"
+ },
+ "[{\"blech\": 1.5, \"bohr_rand\": 15, \"bohr_x\": 100, \"bohrung\": 6.6, \"breite\": 400, \"hoehe\": 200, \"k\": 0.325, \"laenge\": 600, \"material\": \"Edelstahl 1.4301\", \"radius\": 1.5}, \"ISO 2768-1 m\"]": {
+  "ordner": "600x400x200-1.5",
+  "nummer": "AH-060040020-15",
+  "text": "600 × 400 × 200, Blech 1,5"
+ },
+ "[{\"blech\": 1.5, \"bohr_rand\": 15, \"bohr_x\": 100, \"bohrung\": 6.6, \"breite\": 400, \"hoehe\": 300, \"k\": 0.325, \"laenge\": 600, \"material\": \"Edelstahl 1.4301\", \"radius\": 1.5}, \"ISO 2768-1 m\"]": {
+  "ordner": "600x400x300-1.5",
+  "nummer": "AH-060040030-15",
+  "text": "600 × 400 × 300, Blech 1,5"
+ },
+ "[{\"blech\": 2, \"bohr_rand\": 15, \"bohr_x\": 100, \"bohrung\": 6.6, \"breite\": 400, \"hoehe\": 250, \"k\": 0.325, \"laenge\": 600, \"material\": \"Edelstahl 1.4301\", \"radius\": 2}, \"ISO 2768-1 m\"]": {
+  "ordner": "600x400x250-2",
+  "nummer": "AH-060040025-20",
+  "text": "600 × 400 × 250, Blech 2"
+ },
+ "[{\"blech\": 1.5, \"bohr_rand\": 15, \"bohr_x\": 135, \"bohrung\": 6.6, \"breite\": 500, \"hoehe\": 300, \"k\": 0.325, \"laenge\": 800, \"material\": \"Edelstahl 1.4301\", \"radius\": 1.5}, \"ISO 2768-1 m\"]": {
+  "ordner": "800x500x300-1.5",
+  "nummer": "AH-080050030-15",
+  "text": "800 × 500 × 300, Blech 1,5"
+ }
+}

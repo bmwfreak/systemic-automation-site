@@ -1,0 +1,29 @@
+:root{--grund:#e9edf1;--flaeche:#fff;--text:#17202b;--ruhig:#536070;--linie:#c9d1da;--blau:#1d4ed8;--marke:#ffe27a;--gut:#12693f;--schlecht:#a4231a;--schrift:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;overflow-x:clip}body{background:var(--grund);color:var(--text);font:16px/1.45 var(--schrift);font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between;padding:16px 24px;background:var(--text);color:#fff}
+h1{font-size:22px;font-weight:600;margin:0}header p{margin:0;color:#c9d6e6}header p.arbeitet{color:var(--marke)}header p.fehler{color:#ffb3aa}
+h2{font-size:17px;margin:20px 0 8px}.links>h2,.rechts>h2:first-child{margin-top:0}
+main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) minmax(0,320px);min-height:calc(100vh - 64px)}
+.links,.rechts{background:var(--flaeche);padding:20px 24px}.mitte{display:grid;grid-template-rows:minmax(300px,1fr) auto;min-width:0;position:sticky;top:0;height:calc(100vh - 64px);min-height:600px}
+textarea,#gelesen{width:100%;font:15px/1.5 var(--schrift);border:1px solid var(--linie);border-radius:4px;padding:12px;color:var(--text);background:#fff;resize:vertical}
+#gelesen{white-space:pre-wrap;overflow-wrap:anywhere}mark{background:var(--marke);color:inherit;border-radius:2px;padding:1px 2px}
+button,#dateien a{font:600 16px var(--schrift);min-height:44px;border-radius:4px;cursor:pointer;width:100%;margin-top:8px}
+.haupt{background:var(--blau);color:#fff;border:0}.haupt:hover{background:#173fb0}.leise,#dateien a{background:#fff;color:var(--blau);border:1px solid var(--blau)}.leise:hover,#dateien a:hover{background:#eaf0ff}
+:focus-visible{outline:3px solid var(--blau);outline-offset:2px}button:disabled{opacity:.55;cursor:default}
+.text{background:none;border:0;color:var(--blau);font-weight:400;min-height:32px;text-align:left;padding:4px 0;margin:4px 0 0}.text:hover{text-decoration:underline}
+#punkte:not(:empty){background:#fff1dc;padding:12px;margin-bottom:16px;border-radius:4px}#punkte.klar{background:#e5f3ea}#punkte b{display:block}#punkte label{grid-template-columns:24px 1fr;align-items:start;padding:8px 0;cursor:pointer}#punkte input{width:20px;height:20px;margin:1px 0;accent-color:var(--blau)}#punkte label span{white-space:normal;color:var(--text)}#punkte button{margin-top:4px}
+.eigen{margin-top:8px}#unterschied{margin:0;color:var(--ruhig)}#unterschied:empty{display:none}#dateien p{margin:0;color:var(--ruhig)}
+label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;padding:5px 0}
+label span{color:var(--ruhig);white-space:nowrap}label span input{width:92px;text-align:right;font:16px var(--schrift);min-height:36px;padding:4px 8px;border:1px solid var(--linie);border-radius:4px;color:var(--text)}select{font:16px var(--schrift);min-height:36px;border:1px solid var(--linie);border-radius:4px;background:#fff}
+#k,#radius{width:128px}input::placeholder{color:#66717e;font-size:14px}summary{cursor:pointer;padding:10px 0;color:var(--blau)}
+#buehne{position:relative;min-height:0}#modell{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#leer{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--ruhig)}
+figure{margin:0;padding:16px 24px 20px;border-top:1px solid var(--linie);background:#f6f8fa}figcaption{display:flex;justify-content:space-between;gap:12px}#zuschnitt{display:block;width:100%;height:240px;margin-top:8px}
+#zuschnitt .OUTLINE,#zuschnitt circle{stroke:var(--text);fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke}#zuschnitt .BEND{stroke:var(--blau);stroke-width:1.4;stroke-dasharray:7 4;vector-effect:non-scaling-stroke}
+.preis{display:grid;gap:2px}.preis span{color:var(--ruhig)}.preis strong{font-size:42px;line-height:1.1;font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:12px}td{padding:6px 0;border-bottom:1px solid var(--linie)}td:last-child{text-align:right}
+#kontrolle summary{font-weight:600;color:var(--gut)}#punkte .sperre{margin:8px 0;color:var(--schlecht);font-weight:600}#saetze label span input{width:76px}
+#dateien a{display:grid;place-items:center;text-decoration:none}
+.veraltet #ergebnis,.veraltet figure{opacity:.45}
+@media(max-width:1100px){main{grid-template-columns:minmax(0,320px) minmax(0,1fr)}.rechts{grid-column:1/-1}.mitte{grid-template-rows:420px auto;align-content:start;position:static;height:auto}}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}.mitte{grid-template-rows:320px auto}.links,.rechts,header,figure{padding-left:16px;padding-right:16px}}
