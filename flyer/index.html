@@ -69,14 +69,23 @@ ul{list-style:none;padding:0;margin:8px 0 0}
 #view .row>button{flex:1 1 140px}
 #view button.quiet{color:#eef2ef}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:12px;z-index:9}
+/* Einfache Ansicht (Standard); "Mehr einstellen" setzt body.more */
+body:not(.more) :is(#cards,#chips,#saveAll,#saveCar){display:none}
+body:not(.more) #tabs{justify-content:center}
+body:not(.more) #tabs button:not([data-f=story],[data-f=feed],[aria-selected=true]){display:none}
+body:not(.more) #stage canvas{max-height:58vh}
+#view .row{align-items:stretch}
+#view .row>button#saveOne{flex-basis:100%;min-height:60px;font-size:20px}
+#view .row>button:is(#fix,#otherDesign){color:#eef2ef}
+#more{display:block;margin:4px auto 28px}
 </style>
 </head>
 <body>
-<header><h1>Flyer-Werkstatt</h1><span class="muted" id="sync">Gespeichert in diesem Browser.</span></header>
+<header><h1>Flyer-Werkstatt</h1><span class="muted" id="sync">Deine Eingaben bleiben in diesem Browser gespeichert.</span></header>
 <main>
   <section id="quick" class="card">
-    <h2>Sag, was du brauchst</h2>
-    <textarea id="say" rows="3" aria-label="Sag, was du brauchst" placeholder="z. B. Fußballturnier, Samstag 14 Uhr, in der Sporthalle"></textarea>
+    <h2>Was soll auf den Flyer?</h2>
+    <textarea id="say" rows="3" aria-label="Was soll auf den Flyer?" placeholder="z. B. Thema Sabr mit Ferhat Hoca, Donnerstag halb acht"></textarea>
     <button id="go" type="button">Flyer machen</button>
     <p class="muted">Zum Sprechen auf das Mikrofon deiner Tastatur tippen.</p>
     <ul id="result" aria-live="polite"></ul>
@@ -87,8 +96,9 @@ ul{list-style:none;padding:0;margin:8px 0 0}
     <div id="tabs" role="tablist"></div>
     <div id="stage"></div>
     <div id="pager" hidden><button type="button" id="prev" aria-label="Vorige Seite">‹</button><span id="pageNo"></span><button type="button" id="next" aria-label="Nächste Seite">›</button></div>
+    <p id="check" style="text-align:center;margin:0 0 10px"></p>
     <ul id="hints" aria-live="polite"></ul>
-    <div class="row"><button type="button" id="saveOne">Dieses Bild speichern</button><button type="button" id="saveAll" class="quiet">Alle Formate (ZIP)</button><button type="button" id="saveCar" class="quiet">Karussell (ZIP)</button></div>
+    <div class="row"><button type="button" id="saveOne">Passt – teilen / speichern</button><button type="button" id="saveAll" class="quiet">Alle Formate (ZIP)</button><button type="button" id="saveCar" class="quiet">Karussell (ZIP)</button><button type="button" id="fix" class="quiet">Etwas ändern</button><button type="button" id="otherDesign" class="quiet">Anderes Design</button></div>
     <div class="row"><button type="button" id="shareNow" hidden>Bilder jetzt sichern</button></div>
   </section>
 
@@ -123,6 +133,7 @@ ul{list-style:none;padding:0;margin:8px 0 0}
     </details>
   </div>
 </main>
+<button type="button" id="more" class="quiet" aria-expanded="false">Weitere Einstellungen (optional)</button>
 <div id="toast" role="status" hidden></div>
 <script src="assets.js"></script>
 <script src="app.js"></script>

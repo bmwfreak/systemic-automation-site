@@ -1736,8 +1736,20 @@ function buildLists() {
   const weeks = weeksOfSeries();
   $("#archive").replaceChildren(...(weeks.length ? weeks.map(([id, w]) => el("li", {}, el("span", { textContent: `${dateDE(w.datum)} · ${w.begriff.replace(/\n/g, " ")}` }), btn("Laden", () => doIt("laden", id)), confirmBtn("Löschen", () => { delete archive[id]; persistWeek(id); buildLists(); }))) : [el("li", { className: "muted", textContent: "Noch keine Wochen gespeichert." })]));
 }
+function simpleView() {
+  const more = document.body.classList.contains("more");
+  for (const b of $("#tabs").children) b.textContent = !more && b.dataset.f === "story" ? "WhatsApp / Insta-Story" : !more && b.dataset.f === "feed" ? "Insta-Beitrag" : FORMATS[b.dataset.f].n;
+  $("#view").hidden = !more && !R().week.begriff;
+  $("#quick h2").textContent = R().week.begriff ? "Was möchtest du ändern?" : "Was soll auf den Flyer?";
+  $("#go").textContent = R().week.begriff ? "Änderung übernehmen" : "Flyer machen";
+  $("#say").placeholder = R().week.begriff ? "Schreib nur, was sich ändert, z. B. „Uhrzeit: 20 Uhr“. Der Rest bleibt gleich." : "z. B. Thema Sabr mit Ferhat Hoca, Donnerstag halb acht";
+  $("#more").textContent = more ? "Weniger anzeigen" : "Weitere Einstellungen (optional)";
+  $("#more").setAttribute("aria-expanded", more);
+  const w = R().week, f = R().fest;
+  $("#check").textContent = w.begriff ? "Prüf kurz: " + [w.begriff, w.datum && dateDE(w.datum), w.uhr, w.ort || f.moschee, w.referent || (w.akt ? "" : f.referent)].filter(Boolean).join(" · ") : "";
+}
 function refresh() {
-  buildTune(); buildLists(); sync(); preview();
+  buildTune(); buildLists(); sync(); simpleView(); preview();
   $("#arNote").textContent = R().week.arQ === "ki" ? "von der KI – bitte prüfen" : R().week.arQ === "dict" ? "aus dem Wörterbuch" : "";
   $("#designKI").hidden = !canAI();
 }
@@ -1790,7 +1802,10 @@ function buildUI() {
   $("#saveOne").onclick = () => save([fmt]);
   $("#saveAll").onclick = () => save(["feed", "story", "hl", "af", "as"], true);
   $("#saveCar").onclick = () => save(["car"], true);
-  const run = () => { const t = $("#say").value.trim(); if (!t) return $("#say").focus(); busy($("#go"), async () => { const r = await speak(t); report(r); if (r.done.length) $("#say").value = ""; }); };
+  $("#more").onclick = () => { document.body.classList.toggle("more"); simpleView(); preview(); };
+  $("#fix").onclick = () => { $("#result").replaceChildren(el("li", { textContent: "So steht’s gerade auf dem Flyer: " + $("#check").textContent.replace("Prüf kurz: ", "") })); scrollTo(0, 0); $("#say").focus(); };
+  $("#otherDesign").onclick = () => { const ids = allDesigns().map(([id]) => id); snapshot(); R().week.design = designFor(ids[(ids.indexOf(R().week.design.id) + 1) % ids.length]); persist(); refresh(); };
+  const run = () => { const t = $("#say").value.trim(); if (!t) return $("#say").focus(); busy($("#go"), async () => { const r = await speak(t); report(r); if (r.done.length) { $("#say").value = ""; $("#say").blur(); if (matchMedia("(max-width:760px)").matches) requestAnimationFrame(() => $("#view").scrollIntoView()); } }).then(simpleView); };
   $("#go").onclick = run;
   $("#say").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); run(); } });
   $("#chips").append(...["Uhrzeit: 19:30", "Begriff etwas größer", "Arabisch im Highlight höher", "Bismillah überall aus", "Design Laternen", "Farbschema Smaragd", "Neue Woche", "Zeig mir das Highlight", "Alles automatisch", "Rückgängig"].map(t => btn(t, () => { $("#say").value = t; run(); }, "chip")));
