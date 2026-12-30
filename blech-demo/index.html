@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Von der Anfrage zum Angebot</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="./style-v1.css">
+</head><body>
+<header><h1>Von der Anfrage zum Angebot</h1><p id="status" role="status" aria-live="polite">Anfrage einfügen und Maße lesen</p></header>
+<main>
+<section class="links" aria-label="Anfrage">
+  <h2>Anfrage</h2>
+  <textarea id="mail" rows="9" aria-label="Text der Anfrage" spellcheck="false">Guten Tag,
+
+wir brauchen 5 Stück Abdeckhauben für unsere Pumpen, 600 x 400 x 250 mm, Edelstahl 1,5 mm, mit vier Befestigungsbohrungen für M6.
+
+Können Sie uns dafür ein Angebot machen?
+
+Viele Grüße
+Technischer Einkauf</textarea>
+  <div id="gelesen" hidden></div>
+  <button id="luecke" class="text">Unvollständige Anfrage einsetzen</button>
+  <button id="lesen" class="haupt">Maße lesen und bauen</button>
+  <button id="zurueck" class="leise" hidden>Anfrage ändern</button>
+  <form id="form" autocomplete="off">
+    <h2>Maße</h2>
+    <label>Länge <span><input id="laenge" inputmode="decimal"> mm</span></label>
+    <label>Breite <span><input id="breite" inputmode="decimal"> mm</span></label>
+    <label>Höhe <span><input id="hoehe" inputmode="decimal"> mm</span></label>
+    <label>Material<select id="material"><option>Edelstahl 1.4301</option><option>Stahl DC01</option><option>Aluminium AlMg3</option></select></label>
+    <label>Blech<span><input id="blech" inputmode="decimal"> mm</span></label>
+    <label>Bohrungen Ø<span><input id="bohrung" inputmode="decimal"> mm</span></label>
+    <label>Loch zur Stirnseite<span><input id="bohr_x" inputmode="decimal" placeholder="Vorschlag"> mm</span></label>
+    <label>Loch zur offenen Kante<span><input id="bohr_rand" inputmode="decimal" value="15"> mm</span></label>
+    <label>Stückzahl<span><input id="stueck" inputmode="numeric"> Stück</span></label>
+    <details><summary>Biegen und Presse</summary>
+      <label>Innenradius<span><input id="radius" inputmode="decimal" placeholder="wie Blech"> mm</span></label>
+      <label>K-Faktor<span><input id="k" inputmode="decimal" placeholder="nach DIN 6935"></span></label>
+      <label>Matrize V<span><input id="matrize" inputmode="decimal" placeholder="8 × Blech"> mm</span></label>
+      <label>Kastentiefe Presse<span><input id="kastentiefe" inputmode="decimal" value="300"> mm</span></label>
+    </details>
+    <details><summary>Zeichnung</summary><label>Toleranz<select id="toleranz"><option>ISO 2768-1 m</option><option>ISO 2768-1 f</option><option>ISO 2768-1 c</option><option>nach Vorgabe des Betriebs</option></select></label></details>
+  </form>
+</section>
+<section class="mitte" aria-label="Modell und Zuschnitt">
+  <div id="buehne"><canvas id="modell" aria-label="3D-Modell der Haube, mit der Maus drehbar"></canvas><p id="leer">Hier entsteht das Modell</p></div>
+  <figure id="flach" hidden><figcaption>Zuschnitt <b id="zmass"></b></figcaption><svg id="zuschnitt" role="img" aria-label="Zuschnitt mit Biegelinien"></svg></figure>
+</section>
+<section class="rechts" aria-label="Ergebnis">
+  <div id="punkte"></div>
+  <div id="ergebnis" hidden>
+  <div id="preisblock"><div class="preis"><span id="preisart">Je Stück</span><strong id="stueckpreis"></strong><span id="gesamt"></span></div>
+  <table id="posten"></table>
+  <label class="eigen">Ihr bisheriger Preis<span><input id="eigen" inputmode="decimal"> €</span></label><p id="unterschied" role="status"></p>
+  <details><summary>Sätze des Betriebs</summary><div id="saetze"></div></details></div>
+  <details id="kontrolle"></details>
+  <h2>Dateien</h2>
+  <nav id="dateien"></nav>
+  <button id="antwort" class="leise">Antwort an den Kunden kopieren</button>
+  </div>
+</section>
+</main>
+<script type="module" src="./app-v1.js"></script>
+</body></html>
