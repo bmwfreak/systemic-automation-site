@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>Flyer-Werkstatt</title>
+<meta name="claude:search" content="Flyer-Werkstatt: Begriff der Woche eingeben und fertige Instagram- und WhatsApp-Flyer einer Vortragsreihe als PNG speichern. Flyer-Generator mit arabischem Wort, Designs, Highlight, Karussell und Archiv.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14191c">
+<style>
+:root{--bg:#f2f1ec;--card:#fff;--ink:#17201d;--muted:#64706b;--line:#d9d8d0;--acc:#0b7d84;--on:#fff;--warn:#a33a12}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101413;--card:#1a201f;--ink:#eef2ef;--muted:#9aa8a2;--line:#2d3735;--acc:#3fc3c9;--on:#06201f;--warn:#ffab85}}
+:root[data-theme=dark]{--bg:#101413;--card:#1a201f;--ink:#eef2ef;--muted:#9aa8a2;--line:#2d3735;--acc:#3fc3c9;--on:#06201f;--warn:#ffab85}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+h1{font-size:28px;margin:0}
+h2{font-size:22px;margin:0 0 10px}
+h3{font-size:15px;margin:16px 0 8px;color:var(--muted)}
+header,main{max-width:1240px;margin:0 auto;padding:12px 16px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+main{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"quick view" "cards view";grid-template-rows:auto 1fr;align-items:start}
+#chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:#8886 transparent}#chips button{flex:none}
+#quick{grid-area:quick;min-width:0}#view{grid-area:view;position:sticky;top:8px}#cards{grid-area:cards;display:grid;gap:12px;min-width:0}
+@media (max-width:760px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"quick" "view" "cards"}#view{position:static}}
+.card,details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+summary{font-weight:700;font-size:18px;cursor:pointer;min-height:32px}
+details[open]>summary{margin-bottom:12px}
+label{display:block;margin:0 0 10px;min-width:0}
+label>span{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input,select,textarea,button{font:inherit;color:inherit}
+input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;min-height:50px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+input[type=color]{padding:4px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--acc);flex:none}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}
+.ar{font-family:Amiri,serif;font-size:24px}
+button{min-height:50px;padding:10px 16px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);color:var(--on);font-weight:650;cursor:pointer;touch-action:manipulation}
+button.quiet,button.chip,#tabs button,#pager button{background:transparent;color:var(--ink);border-color:var(--line)}
+button.chip{min-height:44px;font-weight:500}
+button.chip[style]{box-shadow:inset 0 -5px 0 var(--a),inset 0 -10px 0 var(--b);padding-bottom:16px}
+button[aria-pressed=true]{border-color:var(--acc);outline:2px solid var(--acc)}
+button:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>label{flex:1 1 200px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 10px}
+.tune{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.tune button{min-height:44px;font-size:14px;margin-bottom:10px}
+#say{font-size:20px;resize:vertical}
+#quick button#go{width:100%;min-height:60px;font-size:20px;margin:8px 0 14px}
+ul{list-style:none;padding:0;margin:8px 0 0}
+#archive li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+#archive li span{flex:1 1 160px}
+.muted{color:var(--muted);font-size:14px}
+.warn{color:var(--warn)}
+#view{background:#14191c;color:#eef2ef;border-radius:16px;padding:12px;--ink:#eef2ef;--line:#3a454a}
+#tabs{display:flex;gap:6px;flex-wrap:wrap}
+#tabs button{min-height:44px;font-size:14px;padding:8px 10px}
+#tabs button[aria-selected=true]{background:#eef2ef;color:#14191c}
+#stage{display:flex;justify-content:center;margin:12px 0}
+#stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:72vh;border-radius:8px}
+#hints li{color:#ffc58f;font-size:15px;padding:2px 0}
+#pager{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:8px}
+#pager button{min-width:60px;font-size:24px}
+#view .row>button{flex:1 1 140px}
+#view button.quiet{color:#eef2ef}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:12px;z-index:9}
+</style>
+</head>
+<body>
+<header><h1>Flyer-Werkstatt</h1><span class="muted" id="sync">Gespeichert in diesem Browser.</span></header>
+<main>
+  <section id="quick" class="card">
+    <h2>Sag, was du brauchst</h2>
+    <textarea id="say" rows="3" aria-label="Sag, was du brauchst" placeholder="z. B. Fußballturnier, Samstag 14 Uhr, in der Sporthalle"></textarea>
+    <button id="go" type="button">Flyer machen</button>
+    <p class="muted">Zum Sprechen auf das Mikrofon deiner Tastatur tippen.</p>
+    <ul id="result" aria-live="polite"></ul>
+    <div class="row" id="chips" style="margin-top:8px"></div>
+  </section>
+
+  <section id="view" aria-label="Vorschau">
+    <div id="tabs" role="tablist"></div>
+    <div id="stage"></div>
+    <div id="pager" hidden><button type="button" id="prev" aria-label="Vorige Seite">‹</button><span id="pageNo"></span><button type="button" id="next" aria-label="Nächste Seite">›</button></div>
+    <ul id="hints" aria-live="polite"></ul>
+    <div class="row"><button type="button" id="saveOne">Dieses Bild speichern</button><button type="button" id="saveAll" class="quiet">Alle Formate (ZIP)</button><button type="button" id="saveCar" class="quiet">Karussell (ZIP)</button></div>
+    <div class="row"><button type="button" id="shareNow" hidden>Bilder jetzt sichern</button></div>
+  </section>
+
+  <div id="cards">
+    <details id="card-woche"><summary>Woche</summary><div id="week"></div><button type="button" class="quiet" id="archiveNow">Woche ins Archiv speichern</button></details>
+    <details id="card-inhalt"><summary>Inhalte fürs Highlight</summary><div id="content"></div></details>
+    <details id="card-design"><summary>Design</summary>
+      <h3>Fertige und eigene Designs</h3><div class="row" id="designs"></div>
+      <h3>Farbschema</h3><div class="row" id="schemes"></div>
+      <label style="margin-top:12px"><span>Name für dein Design</span><input id="designName" placeholder="Mein Design"></label>
+      <div class="row" id="designActions"></div>
+      <h3>Design beschreiben (KI)</h3>
+      <label><span>Beschreibung</span><input id="designDesc" placeholder="z. B. ruhige Nacht mit Laternen in Blau"></label>
+      <button type="button" id="designKI" hidden>Entwerfen</button>
+      <h3>Baukasten</h3><div class="grid2" id="plan"></div>
+      <h3>Einzelne Farben</h3><div class="grid2" id="colors"></div>
+    </details>
+    <details id="card-schrift"><summary>Schrift</summary><div class="grid2" id="fonts"></div></details>
+    <details id="card-fein"><summary>Feinschliff</summary><div id="tune"></div></details>
+    <details id="card-fest"><summary>Feste Angaben und Reihen</summary>
+      <h3>Reihen</h3><div class="row" id="series"></div>
+      <label style="margin-top:12px"><span>Name der neuen Reihe</span><input id="seriesName"></label>
+      <div class="row" id="seriesActions"></div>
+      <h3>Feste Angaben dieser Reihe</h3><div id="fest"></div>
+      <div id="keyBox" hidden><h3>KI (optional)</h3><label><span>Eigener Anthropic-API-Schlüssel, bleibt nur in diesem Browser</span><input id="apiKey" type="password" autocomplete="off"></label></div>
+    </details>
+    <details id="card-archiv"><summary>Archiv und Sicherung</summary>
+      <ul id="archive"></ul>
+      <h3>Sicherung</h3>
+      <button type="button" id="backup">Alles als Datei speichern</button>
+      <label style="margin-top:10px"><span>Sicherung laden</span><input type="file" id="restore" accept=".json,application/json"></label>
+    </details>
+  </div>
+</main>
+<div id="toast" role="status" hidden></div>
+<script src="assets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
